@@ -8,13 +8,30 @@ for(const [i,key] of keys.entries()){
  const text=files[key]
  if(typeof text!=='string'||text.length>200000)throw Error('Invalid '+key)
  const domains=[],rules=[],start=800000+i*10000
- const selectors={slot:[],sponsor:[]}
+ const selectors={slot:[],sponsor:[],sites:[]}
  for(const [n,raw] of text.split('\n').entries()){
   const line=raw.trim()
-  if(!line||line.startsWith('!'))continue
+  if(!line||line.startsWith('!')&&!line.startsWith('!#site'))continue
   const fail=reason=>{throw Error(key+'.txt line '+(n+1)+' '+reason+' '+line)}
   if(seen.has(line))fail('duplicate')
   seen.add(line)
+  if(line.startsWith('!#site')){
+    const match=/^!#site ([a-z0-9.-]+) (slot|popup|network) (.+)$/.exec(line)
+    if(key!=='core'||!match||!valid(match[1]))fail('invalid site rule')
+    const [,site,kind,value]=match
+    if(kind==='network'){
+      if(!valid(value))fail('invalid network target')
+      rules.push({id:start+rules.length,priority:4,action:{type:'block'},condition:{
+        initiatorDomains:[site],requestDomains:[value],resourceTypes:['script','sub_frame','xmlhttprequest','ping']
+      }})
+    }else{
+      const marker=/^(?:aside)?\.[a-zA-Z0-9_-]+$|^\[id\^="[a-zA-Z0-9_-]{6,}"\]$/
+      const popup=/^\[role="dialog"\]\[aria-label="[a-zA-Z0-9 -]+" i\]$/
+      if(!(kind==='popup'?popup:marker).test(value)||value.length>100||selectors.sites.length>=200)fail('invalid site selector')
+      selectors.sites.push({site,kind,value})
+    }
+    continue
+  }
   if(key==='unbreak' && line==='simpmusic.org##+js(prevent-xhr, adsbygoogle)')continue
   const css=/^##(slot|sponsor) (.+)$/.exec(line)
   if(css && key==='core'){

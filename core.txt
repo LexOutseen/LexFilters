@@ -19,3 +19,13 @@
 ##sponsor [data-promoted="true"]
 ##sponsor [data-testid="sponsored-card"]
 ##sponsor [aria-label="Sponsored" i]
+! SimpMusic sponsored overlays and Ezoic slots
+!#site simpmusic.org slot aside.ezoic-ad-slot
+!#site simpmusic.org slot .ezoic-ad-label
+!#site simpmusic.org slot [id^="ezoic-pub-ad-placeholder-"]
+!#site simpmusic.org popup [role="dialog"][aria-label="Sponsored offers" i]
+!#site simpmusic.org network bauval.org
+!#site simpmusic.org network abscloud.org
+!#site simpmusic.org network res.oa.opera.com
+!#site simpmusic.org network cdn.apitiny.net
+!#site simpmusic.org network cdn.taboola.com
