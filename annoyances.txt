@@ -1,0 +1,12 @@
+! LexVeil Annoyances
+||widgets.pinterest.com^
+||connect.facebook.net^
+||staticxx.facebook.com^
+||s.pinimg.com^
+||platform.twitter.com^
+||plus.google.com^
+||st-widget.s3.amazonaws.com^
+||consent-pref.trustarc.com^
+||didomi.io^
+||cookies-data.onetrust.io^
+||wrapper-api.sp-prod.net^

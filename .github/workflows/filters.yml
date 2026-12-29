@@ -1,0 +1,48 @@
+name: Validate and publish LexVeil filters
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node publish.mjs --check
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: lexveil-feed
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node publish.mjs
+      - name: Publish validated snapshot
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA" || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w filters.json)
+          tree=$(printf '100644 blob %s\tfilters.json\n' "$blob" | git mktree)
+          parent=()
+          if git rev-parse --verify origin/lexveil-feed >/dev/null 2>&1; then
+            parent=(-p origin/lexveil-feed)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Filters $GITHUB_SHA")
+          git push origin "$commit:refs/heads/lexveil-feed"

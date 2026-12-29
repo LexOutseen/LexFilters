@@ -1,0 +1,21 @@
+! LexVeil Core
+||ads.tiktok.com^
+||www.redditstatic.com/ads/pixel.js^
+||api.impact.com^
+||impact.com^
+##slot [data-ad-unit]
+##slot [data-ad-placement]
+##slot [data-advertisement-id]
+##slot .native-ad-slot
+##slot .inline-advertisement
+##slot .display-ad-container
+##slot .ad_placeholder
+##slot .ads_placeholder
+##slot .adPlaceholder
+##slot .ad_slot
+##slot .adsbygoogle
+##slot ins[data-ad-status='unfilled']
+##sponsor [data-sponsored="true"]
+##sponsor [data-promoted="true"]
+##sponsor [data-testid="sponsored-card"]
+##sponsor [aria-label="Sponsored" i]

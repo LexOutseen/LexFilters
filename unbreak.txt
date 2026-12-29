@@ -1,0 +1,6 @@
+! LexVeil Unbreak
+@@||connect.facebook.net^$script,domain=facebook.com
+@@||mailchimp.com^$script,xmlhttprequest,domain=mailchimp.com
+@@||sendgrid.net^$script,xmlhttprequest,domain=sendgrid.com
+! Bundled compatibility scriptlet, updated only with extension releases
+simpmusic.org##+js(prevent-xhr, adsbygoogle)
