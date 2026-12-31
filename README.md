@@ -1,10 +1,6 @@
 <div align="center">
 
-# LexFilters
-
-**The four filter lists behind LexVeil**
-
-Maintained by [Outseen Digital](https://github.com/LexOutseen)
+<img src="docs/lexfilters.png" width="100%" alt="LexFilters - Four filter lists for LexVeil by Outseen Digital">
 
 [![Live feed](docs/buttons/feed.svg)](https://raw.githubusercontent.com/LexOutseen/LexFilters/refs/heads/lexveil-feed/filters.json) &nbsp; [![Report an issue](docs/buttons/report.svg)](https://github.com/LexOutseen/LexFilters/issues/new) &nbsp; [![Privacy](docs/buttons/privacy.svg)](https://github.com/LexOutseen/LexFilters/blob/main/PRIVACY.md)
 
