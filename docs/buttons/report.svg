@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="155" height="36" viewBox="0 0 155 36">
+  <title>Report an issue</title>
+  <rect width="155" height="36" rx="10" fill="#29273D"/>
+  <path transform="translate(12 9) scale(.75)" d="M4 4h16v13H9l-5 4zM12 8v3m0 3h.01" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="37" y="23" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Report an issue</text>
+</svg>

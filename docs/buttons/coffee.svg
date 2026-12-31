@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="36" viewBox="0 0 162 36">
+  <title>Buy Me a Coffee</title>
+  <rect width="162" height="36" rx="10" fill="#FFDC75"/>
+  <path transform="translate(12 9) scale(.75)" d="M3 8h14v7q0 6-7 6t-7-6zM17 9h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2" fill="none" stroke="#21183C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="37" y="23" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#21183C">Buy Me a Coffee</text>
+</svg>
