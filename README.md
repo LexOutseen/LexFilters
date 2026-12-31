@@ -11,3 +11,5 @@ Use one lowercase DNS name per rule, with an optional literal path. Prefix comme
     @@||cdn.example.org/widget.js^$script,domain=shop.example.org
 
 Core accepts simple slot and sponsor markers. Target tracking paths on shared services. Test exceptions on both the intended site and an unrelated origin. Revert the source commit to publish a rollback.
+
+Annoyances accepts !#login followed by comma-separated exact DNS domains, ## and a native CSS selector. These cosmetic rules apply on the named sites and their subdomains in the main frame. Older clients ignore the directives. Use explicit regional domains. Test normal login, media and scrolling before publishing.

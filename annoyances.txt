@@ -10,3 +10,13 @@
 ||didomi.io^
 ||cookies-data.onetrust.io^
 ||wrapper-api.sp-prod.net^
+
+! Public login and app prompts adapted from VIEL Login Annoyances Core and Plus (uAssets, AdGuard Filters, EasyList). These filter rules are GPL-3.0-or-later.
+!#login facebook.com##._5hn6:has(a[href*="/login"]):not(:has(form,input,main,article))
+!#login instagram.com##body > div:has(> div[tabindex="-1"] div[role="dialog"] a[href^="/accounts/login/"]):not(:has(article,video,main,form,input,[contenteditable],div[role="main"]))
+!#login x.com,twitter.com##div[data-testid="BottomBar"]:has(a[href="/login"],a[href="/i/flow/signup"]):not(:has(form,input,article))
+!#login x.com,twitter.com##div[data-testid="sheetDialog"]:not(:has([data-testid="IntentLoginSheet_Login_Sheet"],form,input,article)) div[role="group"]:has(> div[aria-label=""] > img[class^="css-"][src$="/privacy_cover.png"])
+!#login reddit.com##div.prompt:has(slot[name="view-in-app-button"]):not(:has(form,input,article))
+!#login linkedin.com###organization_guest_contextual-sign-in:not(:has(form,input,article))
+!#login pinterest.com,pinterest.co.uk,pinterest.ca,pinterest.de,pinterest.fr,pinterest.it,pinterest.es,pinterest.com.au,pinterest.jp,pinterest.pt,pinterest.ch,pinterest.at,pinterest.se,pinterest.co.kr,pinterest.nz,pinterest.com.mx,pinterest.com.br##[data-test-giftwrap]:not(:has(form,input,main,article,video))
+!#login pinterest.com,pinterest.co.uk,pinterest.ca,pinterest.de,pinterest.fr,pinterest.it,pinterest.es,pinterest.com.au,pinterest.jp,pinterest.pt,pinterest.ch,pinterest.at,pinterest.se,pinterest.co.kr,pinterest.nz,pinterest.com.mx,pinterest.com.br##div[data-test-id="giftWrap"]:not(:has(form,input,main,article,video))

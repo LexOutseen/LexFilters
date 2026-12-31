@@ -11,10 +11,22 @@ for(const [i,key] of keys.entries()){
  const selectors={slot:[],sponsor:[],sites:[]}
  for(const [n,raw] of text.split('\n').entries()){
   const line=raw.trim()
-  if(!line||line.startsWith('!')&&!line.startsWith('!#site'))continue
+  if(!line||line.startsWith('!')&&!line.startsWith('!#site')&&!line.startsWith('!#login'))continue
   const fail=reason=>{throw Error(key+'.txt line '+(n+1)+' '+reason+' '+line)}
   if(seen.has(line))fail('duplicate')
   seen.add(line)
+  if(line.startsWith('!#login')){
+    const m=/^!#login ([a-z0-9.,-]+)##(.+)$/.exec(line)
+    if(key!=='annoyances'||!m)fail('invalid login rule')
+    const hosts=m[1].split(','),value=m[2]
+    if(value.length>300||!/^[-a-zA-Z0-9_ #.:"=^$*\/\[\](),>]+$/.test(value)||
+       /:(?!has\(|not\()/.test(value)||!/[#.\[]/.test(value)||/:has\([^)]*:has/.test(value))fail('unsupported login selector')
+    for(const site of hosts){
+      if(!valid(site)||selectors.sites.length>=150||selectors.sites.some(r=>r.site===site&&r.value===value))fail('invalid or duplicate login target')
+      selectors.sites.push({site,kind:'login',value})
+    }
+    continue
+  }
   if(line.startsWith('!#site')){
     const match=/^!#site ([a-z0-9.-]+) (slot|popup|network) (.+)$/.exec(line)
     if(key!=='core'||!match||!valid(match[1]))fail('invalid site rule')
